@@ -46,6 +46,7 @@ onMounted(() => {
     <!-- eslint-disable-next-line vue/no-v-html -->
     <div ref="content" class="prose" v-html="post.html" />
     <SeriesNav v-if="post.seriesNav" :nav="post.seriesNav" />
+    <SignupForm v-if="!preview" class="after-post" />
   </article>
 </template>
 
@@ -90,5 +91,9 @@ onMounted(() => {
   height: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
+}
+
+.after-post {
+  margin-top: 64px;
 }
 </style>
