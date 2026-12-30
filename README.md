@@ -7,6 +7,7 @@ It gives you:
 - Posts at `/blog/{slug}`, with tags, series, reading time, cover images and the SEO fields you set in Tamable (title, description, canonical URL, Open Graph, JSON-LD)
 - Tag pages at `/blog/tags/{tag}` and series pages at `/blog/series` and `/blog/series/{slug}`
 - Draft previews at `/preview/{token}`: never cached, never indexed
+- A signup form for getting posts by email, on the home page and under each post, shown while signups are on for the site in Tamable
 - An RSS feed (`/rss.xml`), a sitemap and `robots.txt`
 - 301 redirects for posts you renamed in Tamable, for the old `/series` and `/tags` addresses, and optionally for the addresses of an old Ghost blog
 - A deploy webhook that checks Tamable's signature before asking your host to rebuild
@@ -61,6 +62,7 @@ Set these on your host. They're read when the site builds and when the server st
 |---|---|
 | `NUXT_TAMABLE_READ_KEY` | The site's read key. Keep it out of the repo |
 | `NUXT_TAMABLE_WEBHOOK_SECRET` | The deploy webhook's signing secret |
+| `NUXT_TAMABLE_IP_HEADER` | Only behind a CDN: the header it puts the visitor's address in (`cf-connecting-ip` on Cloudflare, `x-nf-client-connection-ip` on Netlify), used to limit one visitor's signups |
 | `NUXT_DEPLOY_HOOK_URL` | Your host's build hook: a URL that starts a new build when called with `POST` (Forge, Netlify, Vercel, Cloudflare Pages...) |
 | `NUXT_PUBLIC_SITE_URL` | The canonical address, with no trailing slash. Falls back to `url` in `site.config.ts` |
 | `NUXT_TAMABLE_API_URL` | Only if you don't use `https://api.tamable.app/api/v1` |
@@ -80,6 +82,7 @@ You can point Tamable's deploy webhook straight at your host's build hook instea
 ## Make it yours
 
 - **Name, author and links:** `site.config.ts`. This is also where you turn on Ghost redirects if you're moving from Ghost.
+- **Signup form:** its words are `newsletter` in `site.config.ts`. It asks this site's `/api/newsletter`, which talks to Tamable with the read key.
 - **Colors, fonts and sizes:** `app/assets/css/tokens.css`. Every color comes from a variable there, for light and dark. Fonts are loaded through `@nuxt/fonts` and listed in `nuxt.config.ts`.
 - **Post body styles:** `app/assets/css/prose.css`. In development, `/dev/blocks` shows every block Tamable can send.
 - **About page:** `app/pages/about.vue`.

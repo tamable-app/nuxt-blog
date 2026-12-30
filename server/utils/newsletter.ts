@@ -7,7 +7,7 @@ let route: ReturnType<typeof newsletterRoute> | undefined
 export function newsletter(event: H3Event) {
   if (!route) {
     const config = useRuntimeConfig(event)
-    route = newsletterRoute({ apiUrl: config.tamableApiUrl, readKey: config.tamableReadKey })
+    route = newsletterRoute({ apiUrl: config.tamableApiUrl, readKey: config.tamableReadKey, ipHeader: config.tamableIpHeader })
   }
   return route
 }
