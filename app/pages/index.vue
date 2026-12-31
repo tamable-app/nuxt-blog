@@ -32,6 +32,8 @@ useSeoMeta({
       </NuxtLink>
     </section>
 
+    <SignupForm class="signup" />
+
     <section v-if="series.length" aria-labelledby="series" class="series">
       <h2 id="series" class="section-title">
         Series
@@ -72,6 +74,10 @@ useSeoMeta({
   margin: 0 0 8px;
   font-size: 20px;
   font-weight: 600;
+}
+
+.signup {
+  margin-bottom: 96px;
 }
 
 .series {

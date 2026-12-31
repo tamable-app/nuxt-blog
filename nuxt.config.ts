@@ -25,6 +25,7 @@ export default defineNuxtConfig({
     tamableApiUrl: 'https://api.tamable.app/api/v1',
     tamableReadKey: '',
     tamableWebhookSecret: '',
+    tamableIpHeader: '',
     deployHookUrl: '',
     public: {
       siteUrl: site.url,
